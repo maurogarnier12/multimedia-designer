@@ -113,6 +113,30 @@
   }
   .nav-links a:hover { color: var(--accent); }
 
+  /* LANGUAGE SWITCH */
+  .lang-switch {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: 2rem;
+    padding-left: 2rem;
+    border-left: 1px solid var(--border);
+  }
+  .lang-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: none;
+    padding: 0.2rem 0.1rem;
+    transition: color 0.2s;
+  }
+  .lang-btn:hover { color: var(--accent); }
+  .lang-btn.active { color: var(--highlight); font-weight: 500; }
+  .lang-sep { color: var(--border); font-size: 0.7rem; }
+
   /* HERO */
   #hero {
     min-height: 100vh;
@@ -650,8 +674,9 @@
 
   /* RESPONSIVE */
   @media (max-width: 680px) {
-    nav { padding: 1rem; }
+    nav { padding: 1rem; flex-wrap: wrap; gap: 0.6rem; }
     .nav-links { gap: 1rem; }
+    .lang-switch { margin-left: 0; padding-left: 1rem; }
     .hero-bg-number { font-size: 12rem; right: -1rem; }
     .exp-item, .edu-item {
       grid-template-columns: 1fr;
@@ -674,22 +699,27 @@
 <nav>
   <a href="#hero" class="nav-logo">MG · CV</a>
   <ul class="nav-links">
-    <li><a href="#perfil">Perfil</a></li>
+    <li><a href="#perfil" class="i18n" data-en="Profile">Perfil</a></li>
     <li><a href="#skills">Skills</a></li>
-    <li><a href="#experiencia">Experiencia</a></li>
-    <li><a href="#educacion">Estudios</a></li>
-    <li><a href="#proyectos">Proyectos</a></li>
-    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="#experiencia" class="i18n" data-en="Experience">Experiencia</a></li>
+    <li><a href="#educacion" class="i18n" data-en="Education">Estudios</a></li>
+    <li><a href="#proyectos" class="i18n" data-en="Projects">Proyectos</a></li>
+    <li><a href="#contacto" class="i18n" data-en="Contact">Contacto</a></li>
   </ul>
+  <div class="lang-switch">
+    <button class="lang-btn active" data-lang="es" aria-label="Español">ES</button>
+    <span class="lang-sep">/</span>
+    <button class="lang-btn" data-lang="en" aria-label="English">EN</button>
+  </div>
 </nav>
 
 <!-- HERO -->
 <section id="hero">
   <div class="wrapper">
-    <div class="hero-label">Currículum · Buenos Aires, AR</div>
+    <div class="hero-label i18n" data-en="Resume · Buenos Aires, AR">Currículum · Buenos Aires, AR</div>
     <h1 class="hero-name">Mauro <em>Garnier</em></h1>
-    <p class="hero-title">Diseñador Multimedial · Branding · Producción Audiovisual</p>
-    <p class="hero-desc">
+    <p class="hero-title i18n" data-en="Multimedia Designer · Branding · Audiovisual Production">Diseñador Multimedial · Branding · Producción Audiovisual</p>
+    <p class="hero-desc i18n" data-en="Multimedia Designer specialized in visual communication, branding and creative project management. Experience in audiovisual production, corporate events and digital solutions development. Available for national and international relocation.">
       Diseñador Multimedial especializado en comunicación visual, branding y gestión de proyectos creativos.
       Experiencia en producción audiovisual, eventos corporativos y desarrollo de soluciones digitales.
       Disponible para relocalización nacional e internacional.
@@ -709,31 +739,31 @@
   <div class="wrapper">
     <div class="section-header reveal">
       <span class="section-num">01</span>
-      <h2 class="section-title">Perfil <em>personal</em></h2>
+      <h2 class="section-title i18n" data-en="Personal <em>Profile</em>">Perfil <em>personal</em></h2>
     </div>
     <div class="perfil-grid reveal">
       <div class="perfil-item">
-        <span class="perfil-label">Nacimiento</span>
+        <span class="perfil-label i18n" data-en="Date of Birth">Nacimiento</span>
         <span class="perfil-val">25 · 08 · 2000</span>
       </div>
       <div class="perfil-item">
-        <span class="perfil-label">Residencia</span>
+        <span class="perfil-label i18n" data-en="Residence">Residencia</span>
         <span class="perfil-val">Lanús, Buenos Aires</span>
       </div>
       <div class="perfil-item">
-        <span class="perfil-label">Ciudadanías</span>
+        <span class="perfil-label i18n" data-en="Citizenships">Ciudadanías</span>
         <span class="perfil-val">AR · IT</span>
       </div>
       <div class="perfil-item">
-        <span class="perfil-label">Disponibilidad</span>
-        <span class="perfil-val">Relocalización nacional e internacional</span>
+        <span class="perfil-label i18n" data-en="Availability">Disponibilidad</span>
+        <span class="perfil-val i18n" data-en="National and international relocation">Relocalización nacional e internacional</span>
       </div>
       <div class="perfil-item">
         <span class="perfil-label">Email</span>
         <span class="perfil-val">m.garnier2000@gmail.com</span>
       </div>
       <div class="perfil-item">
-        <span class="perfil-label">Teléfono</span>
+        <span class="perfil-label i18n" data-en="Phone">Teléfono</span>
         <span class="perfil-val">+54 11-2343-9859</span>
       </div>
     </div>
@@ -745,17 +775,17 @@
   <div class="wrapper">
     <div class="section-header reveal">
       <span class="section-num">02</span>
-      <h2 class="section-title">Stack & <em>habilidades</em></h2>
+      <h2 class="section-title i18n" data-en="Stack & <em>Skills</em>">Stack & <em>habilidades</em></h2>
     </div>
 
     <div class="skills-group reveal">
-      <div class="skills-group-label">Diseño Gráfico y Visual</div>
+      <div class="skills-group-label i18n" data-en="Graphic & Visual Design">Diseño Gráfico y Visual</div>
       <div class="tags">
         <span class="tag">Adobe Illustrator</span>
         <span class="tag">Adobe Photoshop</span>
         <span class="tag">Canva</span>
         <span class="tag">Branding</span>
-        <span class="tag">Identidad Corporativa</span>
+        <span class="tag i18n" data-en="Corporate Identity">Identidad Corporativa</span>
         <span class="tag">Packaging</span>
       </div>
     </div>
@@ -765,25 +795,25 @@
       <div class="tags">
         <span class="tag">Figma</span>
         <span class="tag">Wireframing</span>
-        <span class="tag">Prototipado</span>
-        <span class="tag">Arquitectura de Información</span>
+        <span class="tag i18n" data-en="Prototyping">Prototipado</span>
+        <span class="tag i18n" data-en="Information Architecture">Arquitectura de Información</span>
       </div>
     </div>
 
     <div class="skills-group reveal">
-      <div class="skills-group-label">Producción Audiovisual</div>
+      <div class="skills-group-label i18n" data-en="Audiovisual Production">Producción Audiovisual</div>
       <div class="tags">
         <span class="tag">Adobe Premiere</span>
         <span class="tag">After Effects</span>
         <span class="tag">Adobe Audition</span>
         <span class="tag">PFTrack</span>
-        <span class="tag">Edición de Video</span>
-        <span class="tag">Postproducción</span>
+        <span class="tag i18n" data-en="Video Editing">Edición de Video</span>
+        <span class="tag i18n" data-en="Postproduction">Postproducción</span>
       </div>
     </div>
 
     <div class="skills-group reveal">
-      <div class="skills-group-label">3D y Renderizado</div>
+      <div class="skills-group-label i18n" data-en="3D & Rendering">3D y Renderizado</div>
       <div class="tags">
         <span class="tag">Blender</span>
         <span class="tag">Cinema 4D</span>
@@ -796,27 +826,27 @@
     </div>
 
     <div class="skills-group reveal">
-      <div class="skills-group-label">Web y Marketing</div>
+      <div class="skills-group-label i18n" data-en="Web & Marketing">Web y Marketing</div>
       <div class="tags">
         <span class="tag">WordPress</span>
         <span class="tag">WooCommerce</span>
         <span class="tag">Bootstrap</span>
         <span class="tag">VS Code</span>
         <span class="tag">PHPMyAdmin</span>
-        <span class="tag">Marketing Digital</span>
+        <span class="tag i18n" data-en="Digital Marketing">Marketing Digital</span>
         <span class="tag">E-commerce</span>
       </div>
     </div>
 
     <div class="skills-group reveal">
-      <div class="skills-group-label">Gestión y Soft Skills</div>
+      <div class="skills-group-label i18n" data-en="Management & Soft Skills">Gestión y Soft Skills</div>
       <div class="tags">
         <span class="tag">Project Management</span>
-        <span class="tag">Coordinación de equipos</span>
-        <span class="tag">Gestión de clientes</span>
+        <span class="tag i18n" data-en="Team Coordination">Coordinación de equipos</span>
+        <span class="tag i18n" data-en="Client Management">Gestión de clientes</span>
         <span class="tag">Storytelling</span>
-        <span class="tag">Pensamiento crítico</span>
-        <span class="tag">Proactividad</span>
+        <span class="tag i18n" data-en="Critical Thinking">Pensamiento crítico</span>
+        <span class="tag i18n" data-en="Proactivity">Proactividad</span>
       </div>
     </div>
   </div>
@@ -827,7 +857,7 @@
   <div class="wrapper">
     <div class="section-header reveal">
       <span class="section-num">03</span>
-      <h2 class="section-title">Trayectoria <em>profesional</em></h2>
+      <h2 class="section-title i18n" data-en="Professional <em>Experience</em>">Trayectoria <em>profesional</em></h2>
     </div>
 
     <div class="exp-list">
@@ -838,39 +868,39 @@
           <div class="exp-company">Beat Contenidos</div>
         </div>
         <div>
-          <div class="exp-role">Diseñador y Coordinador de Producción</div>
+          <div class="exp-role i18n" data-en="Designer & Production Coordinator">Diseñador y Coordinador de Producción</div>
           <ul class="exp-bullets">
-            <li>Gestioné producción, logística y coordinación de recursos para eventos corporativos de múltiples clientes.</li>
-            <li>Dirigí el proceso completo de filmmaking, edición y postproducción audiovisual.</li>
-            <li>Diseñé piezas visuales para comunicación corporativa garantizando coherencia de marca.</li>
-            <li>Supervisé planificación, ejecución y control de proyectos creativos.</li>
+            <li class="i18n" data-en="Managed production, logistics and resource coordination for corporate events across multiple clients.">Gestioné producción, logística y coordinación de recursos para eventos corporativos de múltiples clientes.</li>
+            <li class="i18n" data-en="Led the full filmmaking process, editing and audiovisual postproduction.">Dirigí el proceso completo de filmmaking, edición y postproducción audiovisual.</li>
+            <li class="i18n" data-en="Designed visual pieces for corporate communication ensuring brand consistency.">Diseñé piezas visuales para comunicación corporativa garantizando coherencia de marca.</li>
+            <li class="i18n" data-en="Oversaw planning, execution and control of creative projects.">Supervisé planificación, ejecución y control de proyectos creativos.</li>
           </ul>
           <div class="exp-tags">
-            <span class="exp-tag">Diseño Visual</span>
-            <span class="exp-tag">Producción Audiovisual</span>
-            <span class="exp-tag">Gestión de Proyectos</span>
-            <span class="exp-tag">Eventos Corporativos</span>
+            <span class="exp-tag i18n" data-en="Visual Design">Diseño Visual</span>
+            <span class="exp-tag i18n" data-en="Audiovisual Production">Producción Audiovisual</span>
+            <span class="exp-tag i18n" data-en="Project Management">Gestión de Proyectos</span>
+            <span class="exp-tag i18n" data-en="Corporate Events">Eventos Corporativos</span>
           </div>
         </div>
       </div>
 
       <div class="exp-item reveal">
         <div class="exp-meta">
-          <span class="exp-period">NOV 2023 → ACTUALIDAD</span>
+          <span class="exp-period i18n" data-en="NOV 2023 → PRESENT">NOV 2023 → ACTUALIDAD</span>
           <div class="exp-company">Arthropoda Studio</div>
         </div>
         <div>
-          <div class="exp-role">Fundador & Director Creativo</div>
+          <div class="exp-role i18n" data-en="Founder & Creative Director">Fundador & Director Creativo</div>
           <ul class="exp-bullets">
-            <li>Fundé y dirijo un estudio de diseño con gestión integral: brief, presupuesto, producción y entrega final.</li>
-            <li>Desarrollo interfaces UI/UX, identidades de marca, contenido publicitario y piezas de comunicación visual.</li>
-            <li>Edito y produzco video e imagen para clientes de distintos rubros.</li>
-            <li>Gestiono relaciones con clientes y coordinación de proyectos simultáneos.</li>
+            <li class="i18n" data-en="Founded and lead a design studio with end-to-end management: brief, budget, production and final delivery.">Fundé y dirijo un estudio de diseño con gestión integral: brief, presupuesto, producción y entrega final.</li>
+            <li class="i18n" data-en="Develop UI/UX interfaces, brand identities, advertising content and visual communication pieces.">Desarrollo interfaces UI/UX, identidades de marca, contenido publicitario y piezas de comunicación visual.</li>
+            <li class="i18n" data-en="Edit and produce video and image content for clients across different industries.">Edito y produzco video e imagen para clientes de distintos rubros.</li>
+            <li class="i18n" data-en="Manage client relationships and coordination of simultaneous projects.">Gestiono relaciones con clientes y coordinación de proyectos simultáneos.</li>
           </ul>
           <div class="exp-tags">
             <span class="exp-tag">UI/UX</span>
             <span class="exp-tag">Branding</span>
-            <span class="exp-tag">Dirección Creativa</span>
+            <span class="exp-tag i18n" data-en="Creative Direction">Dirección Creativa</span>
             <span class="exp-tag">Video</span>
           </div>
         </div>
@@ -882,37 +912,37 @@
           <div class="exp-company">Never Broke Films</div>
         </div>
         <div>
-          <div class="exp-role">Asistente de Producción</div>
+          <div class="exp-role i18n" data-en="Production Assistant">Asistente de Producción</div>
           <ul class="exp-bullets">
-            <li>Coordiné equipos técnicos y logística en producciones de videoclips profesionales.</li>
-            <li>Gestioné utilería, tiempos y recursos operativos en entornos de alta presión.</li>
-            <li>Participé en postproducción de material audiovisual.</li>
+            <li class="i18n" data-en="Coordinated technical teams and logistics for professional music video productions.">Coordiné equipos técnicos y logística en producciones de videoclips profesionales.</li>
+            <li class="i18n" data-en="Managed props, schedules and operational resources in high-pressure environments.">Gestioné utilería, tiempos y recursos operativos en entornos de alta presión.</li>
+            <li class="i18n" data-en="Participated in postproduction of audiovisual material.">Participé en postproducción de material audiovisual.</li>
           </ul>
           <div class="exp-tags">
-            <span class="exp-tag">Producción</span>
-            <span class="exp-tag">Videoclips</span>
-            <span class="exp-tag">Postproducción</span>
+            <span class="exp-tag i18n" data-en="Production">Producción</span>
+            <span class="exp-tag i18n" data-en="Music Videos">Videoclips</span>
+            <span class="exp-tag i18n" data-en="Postproduction">Postproducción</span>
           </div>
         </div>
       </div>
 
       <div class="exp-item reveal">
         <div class="exp-meta">
-          <span class="exp-period">NOV 2021 → AGO 2025</span>
+          <span class="exp-period i18n" data-en="NOV 2021 → AUG 2025">NOV 2021 → AGO 2025</span>
           <div class="exp-company">Black Clover</div>
         </div>
         <div>
-          <div class="exp-role">Responsable Operativo & Desarrollo Comercial</div>
+          <div class="exp-role i18n" data-en="Operations Manager & Business Development">Responsable Operativo & Desarrollo Comercial</div>
           <ul class="exp-bullets">
-            <li>Desarrollé la identidad de marca, packaging y estrategia publicitaria de la empresa.</li>
-            <li>Coordiné operaciones comerciales: planificación, compras, ventas y control de facturación.</li>
-            <li>Gestioné relaciones con proveedores y clientes optimizando procesos operativos.</li>
+            <li class="i18n" data-en="Developed the company's brand identity, packaging and advertising strategy.">Desarrollé la identidad de marca, packaging y estrategia publicitaria de la empresa.</li>
+            <li class="i18n" data-en="Coordinated business operations: planning, purchasing, sales and billing control.">Coordiné operaciones comerciales: planificación, compras, ventas y control de facturación.</li>
+            <li class="i18n" data-en="Managed relationships with suppliers and clients, optimizing operational processes.">Gestioné relaciones con proveedores y clientes optimizando procesos operativos.</li>
           </ul>
           <div class="exp-tags">
             <span class="exp-tag">Branding</span>
             <span class="exp-tag">Packaging</span>
             <span class="exp-tag">Marketing</span>
-            <span class="exp-tag">Gestión Comercial</span>
+            <span class="exp-tag i18n" data-en="Business Management">Gestión Comercial</span>
           </div>
         </div>
       </div>
@@ -926,32 +956,32 @@
   <div class="wrapper">
     <div class="section-header reveal">
       <span class="section-num">04</span>
-      <h2 class="section-title">Estudios y <em>formación</em></h2>
+      <h2 class="section-title i18n" data-en="Education & <em>Training</em>">Estudios y <em>formación</em></h2>
     </div>
 
     <div class="edu-list">
       <div class="edu-item reveal">
-        <div class="edu-period">2023 → Actualidad</div>
+        <div class="edu-period i18n" data-en="2023 → Present">2023 → Actualidad</div>
         <div>
-          <div class="edu-degree">Diseño Multimedial</div>
+          <div class="edu-degree i18n" data-en="Multimedia Design">Diseño Multimedial</div>
           <div class="edu-school">Escuela Da Vinci</div>
-          <div class="edu-note">Promedio 9,22 · 100% aprobado · Tesis en curso</div>
+          <div class="edu-note i18n" data-en="GPA 9.22 · 100% passed · Thesis in progress">Promedio 9,22 · 100% aprobado · Tesis en curso</div>
         </div>
       </div>
       <div class="edu-item reveal">
         <div class="edu-period">2019 → 2022</div>
         <div>
-          <div class="edu-degree">Arquitectura</div>
+          <div class="edu-degree i18n" data-en="Architecture">Arquitectura</div>
           <div class="edu-school">FADU · Universidad de Buenos Aires</div>
-          <div class="edu-note">3er año completado</div>
+          <div class="edu-note i18n" data-en="3rd year completed">3er año completado</div>
         </div>
       </div>
       <div class="edu-item reveal">
         <div class="edu-period">2013 → 2018</div>
         <div>
-          <div class="edu-degree">Bachiller en Humanidades y Ciencias Sociales</div>
+          <div class="edu-degree i18n" data-en="High School Diploma in Humanities and Social Sciences">Bachiller en Humanidades y Ciencias Sociales</div>
           <div class="edu-school">Instituto Maria Reina</div>
-          <div class="edu-note">Promedio 8,7</div>
+          <div class="edu-note i18n" data-en="GPA 8.7">Promedio 8,7</div>
         </div>
       </div>
     </div>
@@ -959,7 +989,7 @@
     <div style="margin-top: 4rem;">
       <div class="section-header reveal" style="margin-bottom: 2rem;">
         <span class="section-num">05</span>
-        <h2 class="section-title">Certifi<em>caciones</em></h2>
+        <h2 class="section-title i18n" data-en="Certifi<em>cations</em>">Certifi<em>caciones</em></h2>
       </div>
       <div class="cert-grid reveal">
         <div class="cert-item">
@@ -974,17 +1004,17 @@
         </div>
         <div class="cert-item">
           <div class="cert-year">2025</div>
-          <div class="cert-name">Desarrollo de Apps Móviles</div>
+          <div class="cert-name i18n" data-en="Mobile App Development">Desarrollo de Apps Móviles</div>
           <div class="cert-issuer">Google Skillshop</div>
         </div>
         <div class="cert-item">
           <div class="cert-year">2024</div>
-          <div class="cert-name">Fundamentos del Marketing Digital</div>
+          <div class="cert-name i18n" data-en="Digital Marketing Fundamentals">Fundamentos del Marketing Digital</div>
           <div class="cert-issuer">Google Skillshop</div>
         </div>
         <div class="cert-item">
           <div class="cert-year">2024</div>
-          <div class="cert-name">Storytelling en el Marketing Digital</div>
+          <div class="cert-name i18n" data-en="Storytelling in Digital Marketing">Storytelling en el Marketing Digital</div>
           <div class="cert-issuer">Santander Open Academy</div>
         </div>
       </div>
@@ -993,27 +1023,27 @@
     <div style="margin-top: 4rem;">
       <div class="section-header reveal" style="margin-bottom: 2rem;">
         <span class="section-num">06</span>
-        <h2 class="section-title"><em>Idiomas</em></h2>
+        <h2 class="section-title i18n" data-en="<em>Languages</em>"><em>Idiomas</em></h2>
       </div>
       <div class="lang-grid reveal">
         <div class="lang-item">
           <div class="lang-name">ES</div>
-          <div class="lang-level">Nativo</div>
+          <div class="lang-level i18n" data-en="Native">Nativo</div>
           <div class="lang-bar"><div class="lang-bar-fill" style="width:100%"></div></div>
         </div>
         <div class="lang-item">
           <div class="lang-name">EN</div>
-          <div class="lang-level">Avanzado</div>
+          <div class="lang-level i18n" data-en="Advanced">Avanzado</div>
           <div class="lang-bar"><div class="lang-bar-fill" style="width:85%"></div></div>
         </div>
         <div class="lang-item">
           <div class="lang-name">PT</div>
-          <div class="lang-level">Intermedio</div>
+          <div class="lang-level i18n" data-en="Intermediate">Intermedio</div>
           <div class="lang-bar"><div class="lang-bar-fill" style="width:55%"></div></div>
         </div>
         <div class="lang-item">
           <div class="lang-name">IT</div>
-          <div class="lang-level">Intermedio</div>
+          <div class="lang-level i18n" data-en="Intermediate">Intermedio</div>
           <div class="lang-bar"><div class="lang-bar-fill" style="width:55%"></div></div>
         </div>
       </div>
@@ -1027,7 +1057,7 @@
   <div class="wrapper">
     <div class="section-header reveal">
       <span class="section-num">07</span>
-      <h2 class="section-title">Pro<em>yectos</em></h2>
+      <h2 class="section-title i18n" data-en="Pro<em>jects</em>">Pro<em>yectos</em></h2>
     </div>
 
     <div class="proj-grid reveal">
@@ -1037,18 +1067,18 @@
         <div class="proj-card-content">
           <span class="proj-num">01 · Branding</span>
           <div class="proj-title">Corporate Projects</div>
-          <p class="proj-desc">Trabajo creativo orientado a empresas, productos y organizaciones.</p>
-          <span class="proj-link">Ver proyectos <span class="proj-link-arrow">↗</span></span>
+          <p class="proj-desc i18n" data-en="Creative work aimed at companies, products and organizations.">Trabajo creativo orientado a empresas, productos y organizaciones.</p>
+          <span class="proj-link i18n" data-en="View projects <span class='proj-link-arrow'>↗</span>">Ver proyectos <span class="proj-link-arrow">↗</span></span>
         </div>
       </a>
 
       <a href="https://maurogarnier2bad.myportfolio.com/desings-works" target="_blank" rel="noopener" class="proj-card">
         <img src="https://cdn.myportfolio.com/5a59c0ea-4d1e-447f-ad30-bc6e9a9e3932/77c184c0-0773-4c9b-a4a4-0da20580d292_rwc_0x724x1920x1082x1920.jpg?h=215aadee115b12ef8afa5791b06fa468" alt="Design Projects" loading="lazy">
         <div class="proj-card-content">
-          <span class="proj-num">02 · Diseño</span>
+          <span class="proj-num i18n" data-en="02 · Design">02 · Diseño</span>
           <div class="proj-title">Design Projects</div>
-          <p class="proj-desc">Una muestra de diseño impulsada por la pasión: gráfica, 3D y motion.</p>
-          <span class="proj-link">Ver proyectos <span class="proj-link-arrow">↗</span></span>
+          <p class="proj-desc i18n" data-en="A passion-driven design showcase: graphic, 3D and motion.">Una muestra de diseño impulsada por la pasión: gráfica, 3D y motion.</p>
+          <span class="proj-link i18n" data-en="View projects <span class='proj-link-arrow'>↗</span>">Ver proyectos <span class="proj-link-arrow">↗</span></span>
         </div>
       </a>
 
@@ -1057,8 +1087,8 @@
         <div class="proj-card-content">
           <span class="proj-num">03 · 3D</span>
           <div class="proj-title">Spatial Rendering</div>
-          <p class="proj-desc">Renders de interiores: cocinas, living, dormitorios y espacios reducidos.</p>
-          <span class="proj-link">Ver proyectos <span class="proj-link-arrow">↗</span></span>
+          <p class="proj-desc i18n" data-en="Interior renders: kitchens, living rooms, bedrooms and small spaces.">Renders de interiores: cocinas, living, dormitorios y espacios reducidos.</p>
+          <span class="proj-link i18n" data-en="View projects <span class='proj-link-arrow'>↗</span>">Ver proyectos <span class="proj-link-arrow">↗</span></span>
         </div>
       </a>
 
@@ -1067,15 +1097,15 @@
         <div class="proj-card-content">
           <span class="proj-num">04 · Audiovisual</span>
           <div class="proj-title">Event Productions</div>
-          <p class="proj-desc">Producción audiovisual de eventos en vivo y coberturas corporativas.</p>
-          <span class="proj-link">Ver proyectos <span class="proj-link-arrow">↗</span></span>
+          <p class="proj-desc i18n" data-en="Audiovisual production for live events and corporate coverage.">Producción audiovisual de eventos en vivo y coberturas corporativas.</p>
+          <span class="proj-link i18n" data-en="View projects <span class='proj-link-arrow'>↗</span>">Ver proyectos <span class="proj-link-arrow">↗</span></span>
         </div>
       </a>
 
     </div>
 
     <div class="proj-footer-note reveal">
-      <a href="https://maurogarnier2bad.myportfolio.com/work" target="_blank" rel="noopener">Ver portfolio completo en Adobe Portfolio ↗</a>
+      <a href="https://maurogarnier2bad.myportfolio.com/work" target="_blank" rel="noopener" class="i18n" data-en="View full portfolio on Adobe Portfolio ↗">Ver portfolio completo en Adobe Portfolio ↗</a>
     </div>
   </div>
 </section>
@@ -1085,7 +1115,7 @@
   <div class="wrapper">
     <div class="section-header reveal">
       <span class="section-num">08</span>
-      <h2 class="section-title">Con<em>tacto</em></h2>
+      <h2 class="section-title i18n" data-en="Con<em>tact</em>">Con<em>tacto</em></h2>
     </div>
     <div class="links-grid reveal">
       <a href="mailto:m.garnier2000@gmail.com" class="link-item">
@@ -1097,7 +1127,7 @@
       </a>
       <a href="tel:+541123439859" class="link-item">
         <div>
-          <div class="link-label">Teléfono</div>
+          <div class="link-label i18n" data-en="Phone">Teléfono</div>
           <div class="link-val">+54 11-2343-9859</div>
         </div>
         <span class="link-arrow">↗</span>
@@ -1123,7 +1153,7 @@
 <!-- FOOTER -->
 <footer>
   <div class="wrapper">
-    <p class="footer-text">© 2026 Mauro Garnier — CV Online · Diseñador Multimedial · Buenos Aires, AR</p>
+    <p class="footer-text i18n" data-en="© 2026 Mauro Garnier — Online Resume · Multimedia Designer · Buenos Aires, AR">© 2026 Mauro Garnier — CV Online · Diseñador Multimedial · Buenos Aires, AR</p>
   </div>
 </footer>
 
@@ -1182,6 +1212,34 @@
       a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
     });
   });
+  // LANGUAGE SWITCH
+  const i18nEls = document.querySelectorAll('.i18n');
+  i18nEls.forEach(el => { el.dataset.es = el.innerHTML; });
+
+  const titleEs = document.title;
+  const titleEn = 'Mauro Garnier — Multimedia Designer';
+  const htmlLangEl = document.documentElement;
+  const langBtns = document.querySelectorAll('.lang-btn');
+
+  function setLanguage(lang) {
+    i18nEls.forEach(el => {
+      el.innerHTML = lang === 'en' ? el.dataset.en : el.dataset.es;
+    });
+    htmlLangEl.setAttribute('lang', lang);
+    document.title = lang === 'en' ? titleEn : titleEs;
+    langBtns.forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === lang);
+    });
+    try { localStorage.setItem('mg-cv-lang', lang); } catch (e) {}
+  }
+
+  langBtns.forEach(btn => {
+    btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+  });
+
+  let savedLang = 'es';
+  try { savedLang = localStorage.getItem('mg-cv-lang') || 'es'; } catch (e) {}
+  setLanguage(savedLang);
 </script>
 
 </body>
